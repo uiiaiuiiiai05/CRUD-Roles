@@ -1,0 +1,104 @@
+###
+GET http://localhost:3000/api/users
+
+###
+GET http://localhost:3000/api/users/1
+
+
+
+###
+// ทดสอบกรณีที่ user ไม่พบ 
+GET http://localhost:3000/api/users/999 
+
+###
+// สร้าง user ใหม่ที่ถูกต้อง
+POST  http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+    "username": "user02",
+    "password": "user123",
+    "firstname": "user01firstname",
+    "lastname": "user01lastname"
+
+}
+
+
+###
+// สร้าง user ใหม่ที่ไม่ถูกต้อง 
+POST  http://localhost:3000/api/users
+Content-Type: application/json
+
+{ 
+    "password": "user1234",
+    "firstname": "user01firstname",
+    "lastname": "user01lastname"
+
+}
+
+
+###
+// เเก้ไขข้อมูล User 
+PUT   http://localhost:3000/api/users/2 
+Content-Type: application/json
+
+{ 
+    "username": "Banana",
+    "password": "12345",
+    "firstname": "user01firstname",
+    "lastname": "user01firstname" 
+
+}
+
+
+###
+// ลบ User 
+DELETE  http://localhost:3000/api/users/4
+Content-Type: application/json
+
+
+//----------------------------------------------------------------------
+
+###
+GET http://localhost:3000/api/roles
+
+###
+GET http://localhost:3000/api/roles/1
+
+
+###
+GET http://localhost:3000/api/roles/3
+
+###
+POST http://localhost:3000/api/roles
+Content-Type: application/json
+
+{
+    "name" : "Mangoadmin" 
+}
+
+###
+POST http://localhost:3000/api/roles
+Content-Type: application/json
+
+{
+    "name" : "03"
+}
+
+###
+PUT http://localhost:3000/api/roles/2
+
+{
+    "name" : "Cheeryadmin"
+}
+
+###
+PUT http://localhost:3000/api/roles/3
+
+{
+    "name" : "Cheeryadmin"
+}
+
+
+###
+DELETE http://localhost:3000/api/roles/2
